@@ -16,7 +16,7 @@ body {
 }
 
 .panel {
-  padding: 32px;
+  padding: 28px;
 }
 
 .form-panel {
@@ -27,6 +27,7 @@ body {
 .form-panel h1 {
   margin-top: 0;
   margin-bottom: 8px;
+  font-size: 28px;
 }
 
 .form-panel p {
@@ -35,28 +36,44 @@ body {
   color: #6b7280;
 }
 
-form {
+#metadataForm {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 label {
   font-weight: bold;
-  margin-top: 8px;
+  font-size: 14px;
 }
 
-input {
+input,
+textarea {
+  width: 100%;
   padding: 12px 14px;
   border: 1px solid #d1d5db;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
 }
 
-input:focus {
+input:focus,
+textarea:focus {
   outline: none;
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
 }
 
 .output-panel {
@@ -66,156 +83,51 @@ input:focus {
 
 .output-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   margin-bottom: 20px;
 }
 
 .output-header h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
 }
 
-button {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 10px;
-  background: #2563eb;
-  color: white;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-button:hover {
-  opacity: 0.95;
-}
-
-#jsonOutput {
-  margin: 0;
-  padding: 20px;
-  background: #1f2937;
-  border-radius: 14px;
-  overflow: auto;
-  min-height: 300px;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-@media (max-width: 900px) {
-  .app {
-    grid-template-columns: 1fr;
-  }
-
-  .form-panel {
-    border-right: none;
-    border-bottom: 1px solid #e5e7eb;
-  }
-}* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
-  color: #111827;
-}
-
-.app {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.panel {
-  padding: 32px;
-}
-
-.form-panel {
-  background: #ffffff;
-  border-right: 1px solid #e5e7eb;
-}
-
-.form-panel h1 {
-  margin-top: 0;
-  margin-bottom: 8px;
-}
-
-.form-panel p {
-  margin-top: 0;
-  margin-bottom: 24px;
-  color: #6b7280;
-}
-
-form {
+.actions {
   display: flex;
-  flex-direction: column;
   gap: 10px;
-}
-
-label {
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-input {
-  padding: 12px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-input:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-.output-panel {
-  background: #111827;
-  color: #f9fafb;
-}
-
-.output-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.output-header h2 {
-  margin: 0;
-  font-size: 22px;
+  flex-wrap: wrap;
 }
 
 button {
-  padding: 10px 16px;
   border: none;
   border-radius: 10px;
-  background: #2563eb;
-  color: white;
+  padding: 10px 14px;
   font-size: 14px;
   cursor: pointer;
+  background: #2563eb;
+  color: white;
 }
 
 button:hover {
   opacity: 0.95;
 }
 
-#jsonOutput {
+#output {
   margin: 0;
-  padding: 20px;
+  padding: 18px;
   background: #1f2937;
   border-radius: 14px;
+  min-height: 70vh;
   overflow: auto;
-  min-height: 300px;
-  font-size: 15px;
+  white-space: pre-wrap;
+  word-break: break-word;
   line-height: 1.5;
+  font-size: 14px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .app {
     grid-template-columns: 1fr;
   }
@@ -223,5 +135,9 @@ button:hover {
   .form-panel {
     border-right: none;
     border-bottom: 1px solid #e5e7eb;
+  }
+
+  #output {
+    min-height: 40vh;
   }
 }

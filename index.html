@@ -3,34 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator JSON</title>
+  <title>CONNECT-NM DCAT Generator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
     <section class="panel form-panel">
-      <h1>Formularz</h1>
-      <p>Wypełnij pola, a po prawej stronie wygeneruje się JSON.</p>
+      <h1>CONNECT-NM DCAT Generator</h1>
+      <p>
+        Wypełnij metadane datasetu. Po prawej stronie wygeneruje się RDF w formacie Turtle.
+      </p>
 
-      <form id="jsonForm">
-        <label for="name">Imię</label>
-        <input type="text" id="name" placeholder="Wpisz imię" />
+      <form id="metadataForm">
+        <div class="field">
+          <label for="datasetTitle">Dataset title</label>
+          <input id="datasetTitle" type="text" placeholder="Np. Tensile Test Data for 316L Steel after Irradiation" />
+        </div>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Wpisz email" />
+        <div class="field">
+          <label for="datasetDescription">Description</label>
+          <textarea id="datasetDescription" rows="4" placeholder="Krótki opis datasetu"></textarea>
+        </div>
 
-        <label for="city">Miasto</label>
-        <input type="text" id="city" placeholder="Wpisz miasto" />
+        <div class="field">
+          <label for="datasetIdentifier">Dataset identifier (PID / DOI / Handle)</label>
+          <input id="datasetIdentifier" type="text" placeholder="Np. doi:10.xxxx/dataset123" />
+        </div>
+
+        <div class="field">
+          <label for="creator">Creator</label>
+          <input id="creator" type="text" placeholder="Np. AGH University / Jan Kowalski" />
+        </div>
+
+        <div class="field">
+          <label for="license">License</label>
+          <input id="license" type="text" placeholder="Np. CC-BY-4.0" />
+        </div>
+
+        <div class="field">
+          <label for="accessRights">Access rights</label>
+          <input id="accessRights" type="text" placeholder="Np. restricted / public / on request" />
+        </div>
+
+        <div class="field">
+          <label for="keywords">Keywords (oddziel przecinkami)</label>
+          <input id="keywords" type="text" placeholder="Np. stainless steel, irradiation effects, mechanical properties" />
+        </div>
+
+        <div class="field">
+          <label for="distributionIdentifier">Distribution identifier</label>
+          <input id="distributionIdentifier" type="text" placeholder="Np. dist-001" />
+        </div>
+
+        <div class="field">
+          <label for="accessUrl">Access URL</label>
+          <input id="accessUrl" type="url" placeholder="Np. https://example.org/datasets/316l-tensile-tests" />
+        </div>
       </form>
     </section>
 
     <section class="panel output-panel">
       <div class="output-header">
-        <h2>Wygenerowany JSON</h2>
-        <button id="copyBtn" type="button">Kopiuj</button>
+        <h2>DCAT / Turtle</h2>
+        <div class="actions">
+          <button id="copyBtn" type="button">Kopiuj</button>
+          <button id="downloadBtn" type="button">Pobierz .ttl</button>
+        </div>
       </div>
 
-      <pre id="jsonOutput"></pre>
+      <pre id="output"></pre>
     </section>
   </div>
 
