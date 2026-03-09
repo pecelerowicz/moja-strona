@@ -3,40 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moja strona GitHub Pages</title>
+  <title>Generator JSON</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <h1>Cześć, to moja strona!</h1>
-    <p>Stworzona od podstaw i opublikowana na GitHub Pages.</p>
-    <button id="helloBtn">Kliknij mnie</button>
-    <p id="message"></p>
-  </header>
+  <div class="app">
+    <section class="panel form-panel">
+      <h1>Formularz</h1>
+      <p>Wypełnij pola, a po prawej stronie wygeneruje się JSON.</p>
 
-  <main class="content">
-    <section class="card">
-      <h2>O stronie</h2>
-      <p>
-        To jest przykładowa statyczna strona internetowa. Możesz ją dowolnie
-        rozbudować o kolejne sekcje, zdjęcia, portfolio albo kontakt.
-      </p>
+      <form id="jsonForm">
+        <label for="name">Imię</label>
+        <input type="text" id="name" placeholder="Wpisz imię" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Wpisz email" />
+
+        <label for="city">Miasto</label>
+        <input type="text" id="city" placeholder="Wpisz miasto" />
+      </form>
     </section>
 
-    <section class="card">
-      <h2>Co dalej?</h2>
-      <ul>
-        <li>Dodaj własne kolory</li>
-        <li>Podmień teksty</li>
-        <li>Dodaj zdjęcie lub logo</li>
-        <li>Opublikuj na GitHub Pages</li>
-      </ul>
-    </section>
-  </main>
+    <section class="panel output-panel">
+      <div class="output-header">
+        <h2>Wygenerowany JSON</h2>
+        <button id="copyBtn" type="button">Kopiuj</button>
+      </div>
 
-  <footer class="footer">
-    <p>© 2026 Moja strona</p>
-  </footer>
+      <pre id="jsonOutput"></pre>
+    </section>
+  </div>
 
   <script src="script.js"></script>
 </body>
