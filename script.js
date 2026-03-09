@@ -1,11 +1,7 @@
-const catalogConfig = {
-  uri: "https://pecelerowicz.github.io/connect-nm-catalog",
-  title: "CONNECT-NM Data Catalogue",
-  description: "Catalogue of CONNECT-NM dataset metadata.",
-  publisher: "CONNECT-NM"
-};
-
 const fields = {
+  researchLine: document.getElementById("researchLine"),
+  projectName: document.getElementById("projectName"),
+
   datasetTitle: document.getElementById("datasetTitle"),
   datasetDescription: document.getElementById("datasetDescription"),
   datasetIdentifier: document.getElementById("datasetIdentifier"),
@@ -13,7 +9,7 @@ const fields = {
   license: document.getElementById("license"),
   accessRights: document.getElementById("accessRights"),
   keywords: document.getElementById("keywords"),
-  distributionIdentifier: document.getElementById("distributionIdentifier"),
+
   accessUrl: document.getElementById("accessUrl")
 };
 
@@ -21,134 +17,124 @@ const output = document.getElementById("output");
 const copyBtn = document.getElementById("copyBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 
-function escapeTurtleString(value) {
+function escapeTurtle(value) {
   return String(value)
     .replace(/\\/g, "\\\\")
     .replace(/"/g, '\\"')
     .replace(/\n/g, "\\n");
 }
 
-function iriOrFallback(value, fallback) {
-  const trimmed = value.trim();
-  if (!trimmed) return fallback;
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    return `<${trimmed}>`;
-  }
-  return fallback;
+function slugify(text) {
+  return String(text || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "item";
 }
 
-function stringTriple(predicate, value) {
-  if (!value.trim()) return null;
-  return `    ${predicate} "${escapeTurtleString(value.trim())}" ;`;
-}
-
-function keywordsTriples(rawKeywords) {
-  const items = rawKeywords
+function keywordsLine(raw) {
+  const items = raw
     .split(",")
-    .map((item) => item.trim())
+    .map((x) => x.trim())
     .filter(Boolean);
 
-  if (items.length === 0) return null;
+  if (!items.length) return null;
 
-  const serialized = items
-    .map((item) => `"${escapeTurtleString(item)}"`)
-    .join(", ");
-
-  return `    dcat:keyword ${serialized} ;`;
+  return `    dcat:keyword ${items.map((x) => `"${escapeTurtle(x)}"`).join(", ")} ;`;
 }
 
-function generateTurtle() {
-  const datasetTitle = fields.datasetTitle.value;
-  const datasetDescription = fields.datasetDescription.value;
-  const datasetIdentifier = fields.datasetIdentifier.value;
-  const creator = fields.creator.value;
-  const license = fields.license.value;
-  const accessRights = fields.accessRights.value;
-  const keywords = fields.keywords.value;
-  const distributionIdentifier = fields.distributionIdentifier.value;
-  const accessUrl = fields.accessUrl.value;
+function generate() {
+  const rl = fields.researchLine.value.trim();
+  const project = fields.projectName.value.trim();
+  const title = fields.datasetTitle.value.trim();
+  const desc = fields.datasetDescription.value.trim();
+  const id = fields.datasetIdentifier.value.trim();
+  const creator = fields.creator.value.trim();
+  const license = fields.license.value.trim();
+  const rights = fields.accessRights.value.trim();
+  const keywords = fields.keywords.value.trim();
+  const accessUrl = fields.accessUrl.value.trim();
 
-  const datasetIRI = iriOrFallback(datasetIdentifier, "<https://example.org/dataset>");
-  const distributionIRI = iriOrFallback(accessUrl, "<https://example.org/distribution>");
-  const catalogIRI = `<${catalogConfig.uri}>`;
+  const projectSlug = slugify(project || "project");
+  const titleSlug = slugify(title || "dataset");
 
-  const datasetLines = [
-    `@prefix dcat: <http://www.w3.org/ns/dcat#> .`,
-    `@prefix dcterms: <http://purl.org/dc/terms/> .`,
-    ``,
-    `${catalogIRI} a dcat:Catalog ;`,
-    `    dcterms:title "${escapeTurtleString(catalogConfig.title)}" ;`,
-    `    dcterms:description "${escapeTurtleString(catalogConfig.description)}" ;`,
-    `    dcterms:publisher "${escapeTurtleString(catalogConfig.publisher)}" ;`,
-    `    dcat:dataset ${datasetIRI} .`,
-    ``,
-    `${datasetIRI} a dcat:Dataset ;`
+  const datasetURI = id.startsWith("http")
+    ? `<${id}>`
+    : `<https://connect-nm.example.org/dataset/${rl}/${projectSlug}/${titleSlug}>`;
+
+  const distributionURI = accessUrl.startsWith("http")
+    ? `<${accessUrl}#distribution>`
+    : `<https://connect-nm.example.org/distribution/${rl}/${projectSlug}/${titleSlug}>`;
+
+  const lines = [
+    "@prefix dcat: <http://www.w3.org/ns/dcat#> .",
+    "@prefix dct: <http://purl.org/dc/terms/> .",
+    "",
+
+    "<https://connect-nm.example.org/catalog/connect-nm> a dcat:Catalog ;",
+    '    dct:title "CONNECT-NM Catalogue" ;',
+    `    dcat:catalog <https://connect-nm.example.org/catalog/${rl}> .`,
+    "",
+
+    `<https://connect-nm.example.org/catalog/${rl}> a dcat:Catalog ;`,
+    `    dct:title "Research Line ${escapeTurtle(rl)}" ;`,
+    `    dcat:catalog <https://connect-nm.example.org/catalog/${rl}/${projectSlug}> .`,
+    "",
+
+    `<https://connect-nm.example.org/catalog/${rl}/${projectSlug}> a dcat:Catalog ;`,
+    `    dct:title "${escapeTurtle(project || "Unnamed Project")}" ;`,
+    `    dcat:dataset ${datasetURI} .`,
+    "",
+
+    `${datasetURI} a dcat:Dataset ;`,
+    `    dct:title "${escapeTurtle(title)}" ;`,
+    `    dct:description "${escapeTurtle(desc)}" ;`,
+    `    dct:identifier "${escapeTurtle(id)}" ;`,
+    `    dct:creator "${escapeTurtle(creator)}" ;`,
+    `    dct:license "${escapeTurtle(license)}" ;`,
+    `    dct:accessRights "${escapeTurtle(rights)}" ;`
   ];
 
-  const datasetProperties = [
-    stringTriple("dcterms:title", datasetTitle),
-    stringTriple("dcterms:description", datasetDescription),
-    stringTriple("dcterms:identifier", datasetIdentifier),
-    stringTriple("dcterms:creator", creator),
-    stringTriple("dcterms:license", license),
-    stringTriple("dcterms:accessRights", accessRights),
-    keywordsTriples(keywords),
-    `    dcat:distribution ${distributionIRI} .`
-  ].filter(Boolean);
-
-  const distributionLines = [
-    ``,
-    `${distributionIRI} a dcat:Distribution ;`,
-    ...(distributionIdentifier.trim()
-      ? [`    dcterms:identifier "${escapeTurtleString(distributionIdentifier.trim())}" ;`]
-      : []),
-    ...(accessUrl.trim()
-      ? [`    dcterms:accessURL <${accessUrl.trim()}> .`]
-      : [`    dcterms:accessURL <https://example.org/access> .`])
-  ];
-
-  if (datasetProperties.length > 0) {
-    const lastIndex = datasetProperties.length - 1;
-    datasetProperties[lastIndex] = datasetProperties[lastIndex].replace(/;$/, ".");
+  const kw = keywordsLine(keywords);
+  if (kw) {
+    lines.push(kw);
   }
 
-  const turtle = [...datasetLines, ...datasetProperties, ...distributionLines].join("\n");
-  output.textContent = turtle;
-  return turtle;
+  lines.push(`    dcat:distribution ${distributionURI} .`);
+  lines.push("");
+
+  lines.push(`${distributionURI} a dcat:Distribution ;`);
+
+  if (accessUrl.startsWith("http")) {
+    lines.push(`    dcat:accessURL <${accessUrl}> .`);
+  } else {
+    lines.push(`    dcat:accessURL <https://example.org/landing-page> .`);
+  }
+
+  output.textContent = lines.join("\n");
 }
 
-Object.values(fields).forEach((field) => {
-  field.addEventListener("input", generateTurtle);
+Object.values(fields).forEach((el) => {
+  el.addEventListener("input", generate);
+  el.addEventListener("change", generate);
 });
 
-copyBtn.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(output.textContent);
-    copyBtn.textContent = "Skopiowano";
-    setTimeout(() => {
-      copyBtn.textContent = "Kopiuj";
-    }, 1200);
-  } catch {
-    copyBtn.textContent = "Błąd";
-    setTimeout(() => {
-      copyBtn.textContent = "Kopiuj";
-    }, 1200);
-  }
-});
+copyBtn.onclick = async () => {
+  await navigator.clipboard.writeText(output.textContent);
+};
 
-downloadBtn.addEventListener("click", () => {
-  const content = generateTurtle();
-  const blob = new Blob([content], { type: "text/turtle;charset=utf-8" });
+downloadBtn.onclick = () => {
+  const blob = new Blob([output.textContent], { type: "text/turtle" });
   const url = URL.createObjectURL(blob);
 
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "metadata.ttl";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "metadata.ttl";
+  a.click();
 
   URL.revokeObjectURL(url);
-});
+};
 
-generateTurtle();
+generate();

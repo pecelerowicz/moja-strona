@@ -1,18 +1,13 @@
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f3f4f6;
-  color: #111827;
 }
 
 .app {
-  min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
 }
 
 .panel {
@@ -20,78 +15,48 @@ body {
 }
 
 .form-panel {
-  background: #ffffff;
-  border-right: 1px solid #e5e7eb;
-}
-
-.form-panel h1 {
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 28px;
-}
-
-.form-panel p {
-  margin-top: 0;
-  margin-bottom: 24px;
-  color: #6b7280;
-}
-
-#metadataForm {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-label {
-  font-weight: bold;
-  font-size: 14px;
-}
-
-input,
-textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  font-size: 15px;
-  font-family: inherit;
   background: white;
-}
-
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-textarea {
-  resize: vertical;
-  min-height: 110px;
+  border-right: 1px solid #e5e7eb;
 }
 
 .output-panel {
   background: #111827;
-  color: #f9fafb;
+  color: white;
+}
+
+.lead {
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
 }
 
 .output-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.output-header h2 {
-  margin: 0;
-  font-size: 24px;
+  gap: 12px;
 }
 
 .actions {
@@ -101,33 +66,30 @@ textarea {
 }
 
 button {
+  padding: 8px 12px;
   border: none;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 14px;
-  cursor: pointer;
+  border-radius: 8px;
   background: #2563eb;
   color: white;
+  cursor: pointer;
 }
 
 button:hover {
   opacity: 0.95;
 }
 
-#output {
-  margin: 0;
-  padding: 18px;
+pre {
+  margin-top: 20px;
   background: #1f2937;
-  border-radius: 14px;
+  padding: 20px;
+  border-radius: 12px;
   min-height: 70vh;
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
-  line-height: 1.5;
-  font-size: 14px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .app {
     grid-template-columns: 1fr;
   }
@@ -137,7 +99,7 @@ button:hover {
     border-bottom: 1px solid #e5e7eb;
   }
 
-  #output {
+  pre {
     min-height: 40vh;
   }
 }

@@ -10,64 +10,61 @@
   <div class="app">
     <section class="panel form-panel">
       <h1>CONNECT-NM DCAT Generator</h1>
-      <p>
-        Wypełnij metadane datasetu. Po prawej stronie wygeneruje się RDF w formacie Turtle.
+      <p class="lead">
+        Generator tworzy DCAT RDF (Turtle) dla struktury:
+        <strong>CONNECT-NM → Research Line → Project → Dataset → Distribution</strong>
       </p>
 
-      <form id="metadataForm">
-        <div class="field">
-          <label for="datasetTitle">Dataset title</label>
-          <input id="datasetTitle" type="text" placeholder="Np. Tensile Test Data for 316L Steel after Irradiation" />
-        </div>
+      <h2>Katalog</h2>
 
-        <div class="field">
-          <label for="datasetDescription">Description</label>
-          <textarea id="datasetDescription" rows="4" placeholder="Krótki opis datasetu"></textarea>
-        </div>
+      <label for="researchLine">Research Line</label>
+      <select id="researchLine">
+        <option>RL1</option>
+        <option>RL2</option>
+        <option>RL3</option>
+        <option>RL4</option>
+        <option>RL5</option>
+      </select>
 
-        <div class="field">
-          <label for="datasetIdentifier">Dataset identifier (PID / DOI / Handle)</label>
-          <input id="datasetIdentifier" type="text" placeholder="Np. doi:10.xxxx/dataset123" />
-        </div>
+      <label for="projectName">Project name</label>
+      <input id="projectName" type="text" placeholder="np. NEO4MAT" />
 
-        <div class="field">
-          <label for="creator">Creator</label>
-          <input id="creator" type="text" placeholder="Np. AGH University / Jan Kowalski" />
-        </div>
+      <h2>Dataset</h2>
 
-        <div class="field">
-          <label for="license">License</label>
-          <input id="license" type="text" placeholder="Np. CC-BY-4.0" />
-        </div>
+      <label for="datasetTitle">Dataset title</label>
+      <input id="datasetTitle" type="text" />
 
-        <div class="field">
-          <label for="accessRights">Access rights</label>
-          <input id="accessRights" type="text" placeholder="Np. restricted / public / on request" />
-        </div>
+      <label for="datasetDescription">Description</label>
+      <textarea id="datasetDescription"></textarea>
 
-        <div class="field">
-          <label for="keywords">Keywords (oddziel przecinkami)</label>
-          <input id="keywords" type="text" placeholder="Np. stainless steel, irradiation effects, mechanical properties" />
-        </div>
+      <label for="datasetIdentifier">Dataset PID (DOI / Handle)</label>
+      <input id="datasetIdentifier" type="text" placeholder="https://doi.org/..." />
 
-        <div class="field">
-          <label for="distributionIdentifier">Distribution identifier</label>
-          <input id="distributionIdentifier" type="text" placeholder="Np. dist-001" />
-        </div>
+      <label for="creator">Creator / Owner</label>
+      <input id="creator" type="text" />
 
-        <div class="field">
-          <label for="accessUrl">Access URL</label>
-          <input id="accessUrl" type="url" placeholder="Np. https://example.org/datasets/316l-tensile-tests" />
-        </div>
-      </form>
+      <label for="license">License</label>
+      <input id="license" type="text" />
+
+      <label for="accessRights">Access rights</label>
+      <input id="accessRights" type="text" />
+
+      <label for="keywords">Keywords</label>
+      <input id="keywords" type="text" placeholder="comma separated" />
+
+      <h2>Distribution</h2>
+
+      <label for="accessUrl">Access URL (np. Zenodo landing page)</label>
+      <input id="accessUrl" type="url" />
     </section>
 
     <section class="panel output-panel">
       <div class="output-header">
         <h2>DCAT / Turtle</h2>
+
         <div class="actions">
-          <button id="copyBtn" type="button">Kopiuj</button>
-          <button id="downloadBtn" type="button">Pobierz .ttl</button>
+          <button id="copyBtn" type="button">Copy</button>
+          <button id="downloadBtn" type="button">Download .ttl</button>
         </div>
       </div>
 
